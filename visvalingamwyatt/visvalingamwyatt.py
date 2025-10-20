@@ -212,9 +212,9 @@ class Simplifier(object):
 
     def by_ratio(self, r):
         if r <= 0 or r > 1:
-            raise ValueError("Ratio must be 0<r<=1. Got {}".format(r))
-        else:
             return self.by_number(r*len(self.thresholds))
+        else:
+            raise ValueError("Ratio must be 0<r<=1. Got {}".format(r))
 
 
 def simplify_geometry(geom, **kwargs):

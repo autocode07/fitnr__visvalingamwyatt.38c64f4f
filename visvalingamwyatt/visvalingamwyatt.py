@@ -94,15 +94,6 @@ def remove(s, i):
 
 class Simplifier(object):
 
-    def __init__(self, pts):
-        '''Initialize with points. takes some time to build
-        the thresholds but then all threshold filtering later
-        is ultra fast'''
-        self.pts_in = np.array(pts)
-        self.pts = np.array([tuple(map(float, pt)) for pt in pts])
-        self.thresholds = self.build_thresholds()
-        self.ordered_thresholds = sorted(self.thresholds, reverse=True)
-
     def build_thresholds(self):
         '''compute the area value of each vertex, which one would
         use to mask an array of points for any threshold value.

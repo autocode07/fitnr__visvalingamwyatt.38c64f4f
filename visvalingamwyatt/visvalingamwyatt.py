@@ -94,6 +94,29 @@ def remove(s, i):
 
 class Simplifier(object):
 
+    def by_number(self, n):
+        n = int(n)
+        try:
+            threshold = self.ordered_thresholds[n]
+        except IndexError:
+            return self.pts_in
+
+        # return the first n points since by_threshold
+        # could return more points if the threshold is the same
+        # for some points
+        return self.by_threshold(threshold)[:n]
+
+    def simplify(self, number=None, ratio=None, threshold=None):
+        if threshold is not None:
+            return self.by_threshold(threshold)
+
+        elif number is not None:
+            return self.by_number(number)
+
+        else:
+            ratio = ratio or 0.90
+            return self.by_ratio(ratio)
+
     def __init__(self, pts):
         '''Initialize with points. takes some time to build
         the thresholds but then all threshold filtering later
@@ -184,31 +207,8 @@ class Simplifier(object):
 
         return real_areas
 
-    def simplify(self, number=None, ratio=None, threshold=None):
-        if threshold is not None:
-            return self.by_threshold(threshold)
-
-        elif number is not None:
-            return self.by_number(number)
-
-        else:
-            ratio = ratio or 0.90
-            return self.by_ratio(ratio)
-
     def by_threshold(self, threshold):
         return self.pts_in[self.thresholds >= threshold]
-
-    def by_number(self, n):
-        n = int(n)
-        try:
-            threshold = self.ordered_thresholds[n]
-        except IndexError:
-            return self.pts_in
-
-        # return the first n points since by_threshold
-        # could return more points if the threshold is the same
-        # for some points
-        return self.by_threshold(threshold)[:n]
 
     def by_ratio(self, r):
         if r <= 0 or r > 1:

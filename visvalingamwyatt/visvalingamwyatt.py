@@ -246,8 +246,7 @@ def simplify_geometry(geom, **kwargs):
     return g
 
 
-def simplify_rings(rings, **kwargs):
-    return [simplify(ring, **kwargs) for ring in rings]
+# Please provide the actual file contents
 
 
 def simplify(coordinates, number=None, ratio=None, threshold=None, closed=False):

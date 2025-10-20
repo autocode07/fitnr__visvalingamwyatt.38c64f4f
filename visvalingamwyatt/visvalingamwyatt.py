@@ -92,7 +92,7 @@ def remove(s, i):
     s[i:-1] = s[i+1:]
 
 
-class Simplifier(object):
+class Simplifier():
 
     def __init__(self, pts):
         '''Initialize with points. takes some time to build

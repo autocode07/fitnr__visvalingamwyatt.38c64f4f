@@ -192,7 +192,6 @@ class Simplifier(object):
             return self.by_number(number)
 
         else:
-            ratio = ratio or 0.90
             return self.by_ratio(ratio)
 
     def by_threshold(self, threshold):

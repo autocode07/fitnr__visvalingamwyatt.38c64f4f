@@ -211,7 +211,7 @@ class Simplifier(object):
         return self.by_threshold(threshold)[:n]
 
     def by_ratio(self, r):
-        if r <= 0 or r > 1:
+        if r > 1 or r <= 0:
             raise ValueError("Ratio must be 0<r<=1. Got {}".format(r))
         else:
             return self.by_number(r*len(self.thresholds))

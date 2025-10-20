@@ -95,13 +95,13 @@ def remove(s, i):
 class Simplifier(object):
 
     def __init__(self, pts):
-        '''Initialize with points. takes some time to build
+        """Initialize with points. takes some time to build
         the thresholds but then all threshold filtering later
-        is ultra fast'''
-        self.pts_in = np.array(pts)
-        self.pts = np.array([tuple(map(float, pt)) for pt in pts])
+        is ultra fast"""
+        self.pts = np.array(pts)
+        self.pts_in = self.pts
         self.thresholds = self.build_thresholds()
-        self.ordered_thresholds = sorted(self.thresholds, reverse=True)
+        self.ordered_thresholds = np.sort(self.thresholds)[::-1]  # descending order
 
     def build_thresholds(self):
         '''compute the area value of each vertex, which one would

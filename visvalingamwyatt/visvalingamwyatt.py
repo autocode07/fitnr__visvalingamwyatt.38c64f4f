@@ -211,10 +211,9 @@ class Simplifier(object):
         return self.by_threshold(threshold)[:n]
 
     def by_ratio(self, r):
-        if r <= 0 or r > 1:
-            raise ValueError("Ratio must be 0<r<=1. Got {}".format(r))
-        else:
-            return self.by_number(r*len(self.thresholds))
+        """TODO: Implement this function"""
+        target_number = int(len(self.pts_in) * r)
+        return self.by_number(target_number)
 
 
 def simplify_geometry(geom, **kwargs):

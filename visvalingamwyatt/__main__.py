@@ -23,8 +23,7 @@ try:
         with fiona.drivers():
             with fiona.open(inp, 'r') as src:
                 with fiona.open(output, 'w', schema=src.schema, driver=src.driver, crs=src.crs) as sink:
-                    for f in src:
-                        sink.write(simplify_feature(f, **kwargs))
+                    pass
 
 except ImportError:
     inputhelp = 'geojson file'
